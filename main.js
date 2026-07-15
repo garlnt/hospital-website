@@ -1,88 +1,45 @@
-// Mobile menu toggle
-var toggle = document.getElementById('navToggle');
-var nav = document.getElementById('siteNav');
-if (toggle && nav) {
-  toggle.addEventListener('click', function () {
-    nav.classList.toggle('open');
-  });
-  // Close the menu after tapping a link
-  nav.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () {
-      nav.classList.remove('open');
-    });
-  });
-}
+// Mobile menu toggle + close menu after tapping a link
+const toggle = document.querySelector('.nav-toggle');
+const links = document.querySelector('.nav-links');
 
-// Current year in footer
-var year = document.getElementById('year');
-if (year) year.textContent = new Date().getFullYear();
+toggle.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
 
-// Shadow under the header once the page is scrolled
-var header = document.getElementById('siteHeader');
-if (header) {
-  var onScroll = function () {
-    header.classList.toggle('scrolled', window.scrollY > 10);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-}
+links.querySelectorAll('a').forEach((a) =>
+  a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  })
+);
 
-// Gentle fade-in of cards as they scroll into view
-var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if ('IntersectionObserver' in window && !reduceMotion) {
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
+// Header shadow once the page is scrolled
+const header = document.querySelector('.site-header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+// Scroll-reveal: sections fade up as they enter the viewport.
+// Classes are added here so that without JavaScript nothing is ever hidden.
+const revealTargets = document.querySelectorAll(
+  '.section .eyebrow, .section h2, .about-grid > *, .book-grid > *, ' +
+  '.contact-grid > *, .card'
+);
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('in');
+        entry.target.classList.add('visible');
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('[data-reveal]').forEach(function (el) {
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  revealTargets.forEach((el, i) => {
     el.classList.add('reveal');
+    // small stagger between neighbouring cards
+    el.style.transitionDelay = `${(i % 3) * 0.08}s`;
     observer.observe(el);
-  });
-}
-
-// Lightbox: tap a gallery photo to view it large, with previous/next arrows
-var galleryLinks = Array.prototype.slice.call(document.querySelectorAll('.gallery-grid a'));
-if (galleryLinks.length) {
-  var lightbox = document.createElement('div');
-  lightbox.className = 'lightbox';
-  lightbox.innerHTML =
-    '<button class="lb-close" aria-label="Close">✕</button>' +
-    '<button class="lb-prev" aria-label="Previous photo">‹</button>' +
-    '<img alt="Hospital photo, enlarged">' +
-    '<button class="lb-next" aria-label="Next photo">›</button>';
-  document.body.appendChild(lightbox);
-
-  var lbImg = lightbox.querySelector('img');
-  var current = 0;
-
-  var show = function (i) {
-    current = (i + galleryLinks.length) % galleryLinks.length;
-    lbImg.src = galleryLinks[current].getAttribute('href');
-    lightbox.classList.add('open');
-  };
-  var close = function () { lightbox.classList.remove('open'); };
-
-  galleryLinks.forEach(function (link, i) {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      show(i);
-    });
-  });
-
-  lightbox.querySelector('.lb-close').addEventListener('click', close);
-  lightbox.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
-  lightbox.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
-  lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox) close();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(current - 1);
-    if (e.key === 'ArrowRight') show(current + 1);
   });
 }
