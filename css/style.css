@@ -292,7 +292,7 @@ a { color: var(--blue-dark); }
 .site-footer { background: var(--navy-deep); color: #b9d2e4; font-size: .95rem; }
 .footer-grid {
   display: grid; grid-template-columns: 1.4fr 1fr 1.4fr; gap: 40px;
-  padding: 52px 0 40px;
+  padding: 52px 22px 40px;
 }
 .site-footer h4 {
   color: #fff; font-family: 'Playfair Display', Georgia, serif;
@@ -308,6 +308,91 @@ a { color: var(--blue-dark); }
   text-align: center; padding: 18px 0; font-size: .88rem; color: #8fb0c8;
 }
 
+/* Link at the bottom of a department card */
+.dept-link {
+  display: inline-block; margin-top: 14px; font-weight: 700;
+  text-decoration: none; color: var(--blue-dark);
+}
+.dept-link:hover { text-decoration: underline; }
+
+/* ===== Inner page banner (dental page etc.) ===== */
+.page-hero {
+  position: relative; display: flex; align-items: center; min-height: 380px;
+  background: url('../images/building.jpg') center 30% / cover no-repeat;
+}
+.page-hero .hero-content { padding: 80px 22px; }
+.page-hero h1 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.2rem); margin-bottom: 16px; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.breadcrumb { font-size: .92rem; color: #9ed0f0; margin-bottom: 14px; }
+.breadcrumb a { color: #cfe3f2; text-decoration: none; }
+.breadcrumb a:hover { color: #fff; text-decoration: underline; }
+
+/* Main dental services */
+.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.service-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px 22px; box-shadow: var(--shadow-sm); text-align: center;
+  border-top: 4px solid var(--blue);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.service-card .dept-icon { margin: 0 auto 16px; }
+.service-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.service-card p { font-size: .94rem; color: var(--muted); }
+
+.subheading { text-align: center; font-size: 1.35rem; margin: 56px 0 24px; }
+
+/* Associated services */
+.extra-services {
+  list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+.extra-services li {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 18px; box-shadow: var(--shadow-sm);
+}
+.extra-services .ico { font-size: 1.4rem; line-height: 1.2; }
+.extra-services strong { display: block; color: var(--navy); }
+.extra-services span.note { font-size: .9rem; color: var(--muted); }
+
+/* Dental surgeons */
+.doctor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.doctor-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 32px 26px; box-shadow: var(--shadow-sm); text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.doctor-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.avatar {
+  width: 88px; height: 88px; border-radius: 50%; margin-bottom: 18px;
+  background: linear-gradient(135deg, var(--blue), var(--navy));
+  color: #fff; font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 5px var(--bg-alt);
+}
+.doctor-card h3 { font-size: 1.25rem; margin-bottom: 4px; }
+.doctor-role {
+  color: var(--blue-dark); font-weight: 700; font-size: .85rem;
+  text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;
+}
+.doctor-card p { font-size: .95rem; color: var(--muted); }
+.doctor-card .btn { margin-top: auto; padding: 10px 22px; font-size: .95rem; }
+.doctor-card .doctor-spacer { flex: 1; min-height: 18px; }
+
+/* Call-to-action band */
+.cta-band {
+  background: linear-gradient(120deg, var(--navy-deep), var(--blue-dark));
+  color: #fff; border-radius: 20px; padding: 46px 40px;
+  display: flex; align-items: center; justify-content: space-between; gap: 30px;
+  box-shadow: var(--shadow-lg);
+}
+.cta-band h2 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 8px; }
+.cta-band p { color: #cfe3f2; }
+.cta-actions { display: flex; gap: 14px; flex-wrap: wrap; flex-shrink: 0; }
+.cta-band .btn-light { background: #fff; color: var(--navy); }
+.cta-band .btn-light:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+
 /* Reveal on scroll (only active when JS adds .reveal) */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
@@ -318,8 +403,8 @@ a { color: var(--blue-dark); }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ===== Tablet ===== */
-@media (max-width: 980px) {
+/* ===== Collapse the menu before it crowds the hospital name ===== */
+@media (max-width: 1180px) {
   .nav-toggle { display: block; }
   .site-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
@@ -328,11 +413,19 @@ a { color: var(--blue-dark); }
   }
   .site-nav.open { display: flex; }
   .site-nav a { padding: 11px 12px; }
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 980px) {
   .highlight-grid { grid-template-columns: repeat(2, 1fr); }
   .dept-grid, .facility-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .about-photo::before { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .extra-services { grid-template-columns: repeat(2, 1fr); }
+  .doctor-grid { grid-template-columns: 1fr 1fr; }
+  .cta-band { flex-direction: column; align-items: flex-start; }
 }
 
 /* ===== Mobile ===== */
@@ -348,6 +441,10 @@ a { color: var(--blue-dark); }
   .gallery-grid img { height: 150px; }
   .download-list { grid-template-columns: 1fr; }
   .section { padding: 60px 0; }
-  .footer-grid { grid-template-columns: 1fr; gap: 28px; padding: 40px 0 30px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; padding: 40px 22px 30px; }
   .lb-prev, .lb-next { width: 44px; height: 44px; }
+  .page-hero { min-height: 320px; }
+  .page-hero .hero-content { padding: 60px 22px; }
+  .service-grid, .extra-services, .doctor-grid { grid-template-columns: 1fr; }
+  .cta-band { padding: 34px 24px; }
 }
